@@ -1,0 +1,24 @@
+## .NET / MAUI build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.userosscache
+*.suo
+
+## MAUI / mobile artifacts
+*.binlog
+*.apk
+*.aab
+*.ipa
+*.app/
+
+## OS
+.DS_Store
+Thumbs.db
