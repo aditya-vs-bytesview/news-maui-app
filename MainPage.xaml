@@ -6,7 +6,7 @@
              Title="Headlines"
              BackgroundColor="#F2F3F7">
 
-    <Grid RowDefinitions="Auto,Auto,*">
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
 
         <VerticalStackLayout Grid.Row="0" Padding="12" Spacing="8" BackgroundColor="White">
             <Entry x:Name="ApiKeyEntry"
@@ -16,57 +16,27 @@
                 <Entry x:Name="SearchEntry" Grid.Column="0" Placeholder="Search headlines (optional)" ReturnType="Search" Completed="OnSearchClicked" />
                 <Button Grid.Column="1" Text="Search" Clicked="OnSearchClicked" BackgroundColor="#512BD4" TextColor="White" />
             </Grid>
-            <Picker x:Name="CategoryPicker" Title="Category" SelectedIndexChanged="OnCategoryChanged" />
-            <Label x:Name="StatusLabel" Text="" FontSize="12" TextColor="#5B6C8F" />
         </VerticalStackLayout>
 
-        <Border Grid.Row="1" Margin="12,8" Padding="12" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E3E5EC">
-            <VerticalStackLayout Spacing="6">
-                <Label Text="Sentiment mix" FontAttributes="Bold" FontSize="14" />
-                <VerticalStackLayout x:Name="SentimentChartContainer" Spacing="4" />
-                <Label x:Name="SentimentCaption" FontSize="11" TextColor="#9AA0A6" />
-            </VerticalStackLayout>
-        </Border>
-
-        <RefreshView Grid.Row="2" x:Name="Refresher" Refreshing="OnRefreshing">
-            <CollectionView x:Name="NewsList" Margin="8">
-                <CollectionView.EmptyView>
-                    <Label Text="No articles yet. Pull to refresh or tap Search."
-                           Padding="24" HorizontalTextAlignment="Center" TextColor="#9AA0A6" />
-                </CollectionView.EmptyView>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="svc:Article">
-                        <Border Margin="4,6" Padding="0" StrokeShape="RoundRectangle 12" BackgroundColor="White" Stroke="#E3E5EC">
-                            <VerticalStackLayout Spacing="0">
-                                <Image Source="{Binding ImageUrl}" Aspect="AspectFill" HeightRequest="160" IsVisible="{Binding HasImage}" />
-                                <VerticalStackLayout Padding="12" Spacing="6">
-                                    <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
-                                    <Label Text="{Binding SourceName}" FontSize="12" TextColor="#5B6C8F" />
-                                    <Border Padding="8,2" StrokeShape="RoundRectangle 10" BackgroundColor="{Binding SentimentColor}" HorizontalOptions="Start">
-                                        <Label Text="{Binding SentimentText}" FontSize="10" TextColor="White" />
-                                    </Border>
-                                    <Label Text="{Binding Description}" FontSize="13" MaxLines="3" LineBreakMode="TailTruncation" />
-                                    <Label Text="{Binding AiSummaryText}" FontSize="12" FontAttributes="Italic" TextColor="#5B6C8F" IsVisible="{Binding HasAiSummary}" />
-                                    <FlexLayout BindableLayout.ItemsSource="{Binding Keywords}" Wrap="Wrap" IsVisible="{Binding HasKeywords}">
-                                        <BindableLayout.ItemTemplate>
-                                            <DataTemplate x:DataType="{x:Null}">
-                                                <Border Padding="6,2" Margin="0,2,4,0" StrokeShape="RoundRectangle 8" BackgroundColor="#EEF0F6" Stroke="#E3E5EC">
-                                                    <Label Text="{Binding .}" FontSize="10" TextColor="#3A4256" />
-                                                </Border>
-                                            </DataTemplate>
-                                        </BindableLayout.ItemTemplate>
-                                    </FlexLayout>
-                                    <Button Text="Read article" FontSize="12" HeightRequest="36" Clicked="OnReadClicked" CommandParameter="{Binding Link}" BackgroundColor="#512BD4" TextColor="White" />
-                                </VerticalStackLayout>
-                            </VerticalStackLayout>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-                <CollectionView.Footer>
-                    <Button x:Name="LoadMoreButton" Text="Load more" Margin="8,4,8,16" Clicked="OnLoadMoreClicked" IsVisible="False" />
-                </CollectionView.Footer>
-            </CollectionView>
-        </RefreshView>
+        <ScrollView Grid.Row="1" Orientation="Horizontal" BackgroundColor="White" Padding="0,4">
+            <HorizontalStackLayout x:Name="CategoryChipsLayout" Padding="12,8" Spacing="8">
+                <Button x:Name="ChipTop" Text="Top" Clicked="OnCategoryChipClicked" CommandParameter="top"
+                        BackgroundColor="#512BD4" TextColor="White" CornerRadius="16" Padding="14,6" FontSize="13" />
+                <Button x:Name="ChipBusiness" Text="Business" Clicked="OnCategoryChipClicked" CommandParameter="business"
+                        BackgroundColor="#E5E1F5" TextColor="#512BD4" CornerRadius="16" Padding="14,6" FontSize="13" />
+                <Button x:Name="ChipTechnology" Text="Technology" Clicked="OnCategoryChipClicked" CommandParameter="technology"
+                        BackgroundColor="#E5E1F5" TextColor="#512BD4" CornerRadius="16" Padding="14,6" FontSize="13" />
+                <Button x:Name="ChipSports" Text="Sports" Clicked="OnCategoryChipClicked" CommandParameter="sports"
+                        BackgroundColor="#E5E1F5" TextColor="#512BD4" CornerRadius="16" Padding="14,6" FontSize="13" />
+                <Button x:Name="ChipScience" Text="Science" Clicked="OnCategoryChipClicked" CommandParameter="science"
+                        BackgroundColor="#E5E1F5" TextColor="#512BD4" CornerRadius="16" Padding="14,6" FontSize="13" />
+                <Button x:Name="ChipHealth" Text="Health" Clicked="OnCategoryChipClicked" CommandParameter="health"
+                        BackgroundColor="#E5E1F5" TextColor="#512BD4" CornerRadius="16" Padding="14,6" FontSize="13" />
+                <Button x:Name="ChipEntertainment" Text="Entertainment" Clicked="OnCategoryChipClicked" CommandParameter="entertainment"
+                        BackgroundColor="#E5E1F5" TextColor="#512BD4" CornerRadius="16" Padding="14,6" FontSize="13" />
+            </HorizontalStackLayout>
+        </ScrollView>
 
     </Grid>
+
 </ContentPage>
